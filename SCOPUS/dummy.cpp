@@ -1,113 +1,107 @@
 #include "dummy.h"
 
-namespace
+void appendKepengarangan(ListPaper &LPa, ListPenulis &LP, string idPaper, string idPenulis, int urutan, string peran)
+/* I.S. paper dengan id paper dan penulis dengan id penulis tersedia
+   F.S. relasi kepengarangan baru ditambahkan ke paper dan terhubung ke penulis */
 {
-    void appendKRS(ListMahasiswa &LM, ListMatakuliah &LMK, const string &nim, const string &kodeMK, const string &id, int semester, int tahunAkademik, const string &kelas)
-    /* I.S. mahasiswa dengan NIM dan mata kuliah dengan kode MK tersedia
-       F.S. elemen KRS baru ditambahkan ke daftar KRS mahasiswa dan terhubung ke mata kuliah */
-    {
-        addressM parent = findElm(LM, nim);
-        addressMK child = findElm(LMK, kodeMK);
-        infotypeK info = {id, kelas, "Aktif", semester, tahunAkademik};
-        addressK node = createElemen(info, child);
-        insertLast(parent->LK, node);
-    }
-
-    NilaiAkademik makeNilai(int id, const string &nim, const string &kodeMK, int tugas, int kuis, int uts, int uas)
-    /* I.S. identitas nilai dan seluruh komponen nilai terdefinisi
-       F.S. mengembalikan data nilai akademik dengan nilai akhir dan grade hasil perhitungan */
-    {
-        NilaiAkademik info;
-        info.idNilai = id;
-        info.nim = nim;
-        info.kodeMK = kodeMK;
-        info.semester = 7;
-        info.tahunAkademik = 2026;
-        info.nilaiTugas = tugas;
-        info.nilaiKuis = kuis;
-        info.nilaiUTS = uts;
-        info.nilaiUAS = uas;
-        hitungNilaiAkhir(info);
-        return info;
-    }
+    addressPaper parent = findElm(LPa, idPaper);
+    addressP child = findElm(LP, idPenulis);
+    infotypeK info;
+    info.urutan = urutan;
+    info.peran = peran;
+    addressK node = createElemen(info, child);
+    insertLast(parent->LK, node);
 }
 
-void dummyMahasiswa(ListMahasiswa &LM)
-/* I.S. LM terdefinisi dan kosong
-   F.S. LM berisi 5 mahasiswa dengan relasi DLL */
+Pengajuan makePengajuan(string idPaper, string idPenulis, string jurnal, int biaya, string status)
+/* I.S. seluruh komponen pengajuan terdefinisi
+   F.S. mengembalikan data pengajuan */
 {
-    const infotypeM data[] = {
-        {"Andi Saputra", "231001", "Informatika", 2023},
-        {"Budi Santoso", "231002", "Informatika", 2023},
-        {"Citra Lestari", "231003", "Sistem Informasi", 2023},
-        {"Dinda Putri", "231004", "Informatika", 2023},
-        {"Eko Pratama", "231005", "Sistem Informasi", 2023}
+    Pengajuan info;
+    info.idPaper = idPaper;
+    info.idPenulis = idPenulis;
+    info.namaJurnal = jurnal;
+    info.biaya = biaya;
+    info.status = status;
+    return info;
+}
+
+void dummyPenulis(ListPenulis &LP)
+/* I.S. LP terdefinisi dan kosong
+   F.S. LP berisi 5 penulis dalam SLL */
+{
+    infotypeP data[5] = {
+        {"PN01", "Andi Saputra", "Telkom University", "andi@telkomuniversity.ac.id"},
+        {"PN02", "Budi Santoso", "Institut Teknologi Bandung", "budi@itb.ac.id"},
+        {"PN03", "Citra Lestari", "Universitas Indonesia", "citra@ui.ac.id"},
+        {"PN04", "Dinda Putri", "Telkom University", "dinda@telkomuniversity.ac.id"},
+        {"PN05", "Eko Pratama", "Universitas Gadjah Mada", "eko@ugm.ac.id"}
     };
 
-    for (unsigned int i = 0; i < sizeof(data) / sizeof(data[0]); ++i) {
-        addressM node = createElemen(data[i]);
-        insertLast(LM, node);
+    for (int i = 0; i < 5; i++) {
+        addressP node = createElemen(data[i]);
+        insertLast(LP, node);
     }
 }
 
-void dummyMatakuliah(ListMatakuliah &LMK)
-/* I.S. LMK terdefinisi dan kosong
-   F.S. LMK berisi 5 mata kuliah dalam SLL */
+void dummyPaper(ListPaper &LPa)
+/* I.S. LPa terdefinisi dan kosong
+   F.S. LPa berisi 5 paper dalam DLL */
 {
-    const infotypeMK data[] = {
-        {"Algoritma dan Pemrograman", "IF101", 3, 1},
-        {"Struktur Data", "IF102", 3, 2},
-        {"Basis Data", "IF103", 3, 3},
-        {"Pemrograman Berorientasi Objek", "IF104", 3, 3},
-        {"Jaringan Komputer", "IF105", 3, 4}
+    infotypePaper data[5] = {
+        {"PP01", "Deteksi Anomali pada Jaringan IoT", "Internet of Things", 2024},
+        {"PP02", "Analisis Sentimen Ulasan Aplikasi", "Machine Learning", 2023},
+        {"PP03", "Optimasi Query pada Basis Data Terdistribusi", "Basis Data", 2025},
+        {"PP04", "Klasifikasi Citra Medis dengan CNN", "Computer Vision", 2024},
+        {"PP05", "Sistem Rekomendasi Berbasis Graf", "Data Mining", 2022}
     };
 
-    for (unsigned int i = 0; i < sizeof(data) / sizeof(data[0]); ++i) {
-        addressMK node = createElemen(data[i]);
-        insertLast(LMK, node);
+    for (int i = 0; i < 5; i++) {
+        addressPaper node = createElemen(data[i]);
+        insertLast(LPa, node);
     }
 }
 
-void dummyKRS(ListMahasiswa &LM, ListMatakuliah &LMK)
-/* I.S. LM berisi 5 mahasiswa dan LMK berisi 5 mata kuliah
-   F.S. KRS mahasiswa terhubung ke mata kuliah; total 10 relasi */
+void dummyKepengarangan(ListPaper &LPa, ListPenulis &LP)
+/* I.S. LPa berisi 5 paper dan LP berisi 5 penulis
+   F.S. kepengarangan terhubung ke penulis; total 10 relasi */
 {
-    addressM parent = LM.first;
+    addressPaper parent = LPa.first;
     while (parent != NULL) {
         CreateList(parent->LK);
         parent = parent->next;
     }
 
-    appendKRS(LM, LMK, "231001", "IF101", "KRS001", 7, 2026, "A");
-    appendKRS(LM, LMK, "231001", "IF103", "KRS002", 7, 2026, "A");
-    appendKRS(LM, LMK, "231002", "IF102", "KRS003", 7, 2026, "B");
-    appendKRS(LM, LMK, "231002", "IF103", "KRS004", 7, 2026, "B");
-    appendKRS(LM, LMK, "231003", "IF101", "KRS005", 7, 2026, "A");
-    appendKRS(LM, LMK, "231003", "IF104", "KRS006", 7, 2026, "A");
-    appendKRS(LM, LMK, "231004", "IF105", "KRS007", 7, 2026, "C");
-    appendKRS(LM, LMK, "231005", "IF102", "KRS008", 7, 2026, "B");
-    appendKRS(LM, LMK, "231004", "IF101", "KRS009", 7, 2026, "C");
-    appendKRS(LM, LMK, "231005", "IF103", "KRS010", 7, 2026, "B");
+    appendKepengarangan(LPa, LP, "PP01", "PN01", 1, "penulis utama");
+    appendKepengarangan(LPa, LP, "PP01", "PN02", 2, "anggota");
+    appendKepengarangan(LPa, LP, "PP02", "PN03", 1, "penulis utama");
+    appendKepengarangan(LPa, LP, "PP02", "PN01", 2, "anggota");
+    appendKepengarangan(LPa, LP, "PP03", "PN02", 1, "penulis utama");
+    appendKepengarangan(LPa, LP, "PP03", "PN04", 2, "anggota");
+    appendKepengarangan(LPa, LP, "PP04", "PN04", 1, "penulis utama");
+    appendKepengarangan(LPa, LP, "PP04", "PN05", 2, "anggota");
+    appendKepengarangan(LPa, LP, "PP05", "PN05", 1, "penulis utama");
+    appendKepengarangan(LPa, LP, "PP05", "PN03", 2, "anggota");
 }
 
-void dummyNilai(BST &T)
+void dummyPengajuan(BST &T)
 /* I.S. T terdefinisi dan kosong
-   F.S. T berisi 10 data nilai akademik */
+   F.S. T berisi 10 data pengajuan paper */
 {
-    const NilaiAkademik data[] = {
-        makeNilai(50, "231001", "IF101", 85, 80, 82, 88),
-        makeNilai(30, "231001", "IF103", 80, 75, 78, 82),
-        makeNilai(70, "231002", "IF102", 90, 85, 88, 92),
-        makeNilai(20, "231002", "IF103", 75, 78, 72, 80),
-        makeNilai(40, "231003", "IF101", 88, 90, 85, 87),
-        makeNilai(60, "231003", "IF104", 82, 80, 84, 86),
-        makeNilai(80, "231004", "IF105", 70, 75, 72, 78),
-        makeNilai(35, "231005", "IF102", 85, 82, 80, 84),
-        makeNilai(85, "231004", "IF101", 90, 88, 92, 94),
-        makeNilai(90, "231005", "IF103", 68, 70, 72, 74)
+    Pengajuan data[10] = {
+        makePengajuan("PP01", "PN01", "IEEE IoT Journal", 1500000, "accepted"),
+        makePengajuan("PP01", "PN02", "ICACSIS Conference", 800000, "rejected"),
+        makePengajuan("PP02", "PN03", "Jurnal Informatika", 500000, "under review"),
+        makePengajuan("PP02", "PN01", "IEEE IoT Journal", 1500000, "accepted"),
+        makePengajuan("PP03", "PN02", "ICACSIS Conference", 800000, "accepted"),
+        makePengajuan("PP03", "PN04", "Jurnal Informatika", 500000, "rejected"),
+        makePengajuan("PP04", "PN04", "Elsevier Medical AI", 2500000, "under review"),
+        makePengajuan("PP04", "PN05", "ICACSIS Conference", 800000, "submitted"),
+        makePengajuan("PP05", "PN05", "Jurnal Informatika", 500000, "rejected"),
+        makePengajuan("PP05", "PN03", "Elsevier Medical AI", 2500000, "accepted")
     };
 
-    for (unsigned int i = 0; i < sizeof(data) / sizeof(data[0]); ++i) {
+    for (int i = 0; i < 10; i++) {
         addressN node = createElemen(data[i]);
         insertNode(T, node);
     }

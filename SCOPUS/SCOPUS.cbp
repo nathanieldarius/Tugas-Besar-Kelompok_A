@@ -33,8 +33,8 @@
 			<Add option="-fexceptions" />
 		</Compiler>
 		<Unit filename="BST/header/nilaiBST.h" />
-		<Unit filename="BST/implementation/nilaiBST_[nim_anggota_1].cpp" />
-		<Unit filename="BST/implementation/nilaiBST_[nim_anggota_2].cpp" />
+		<Unit filename="BST/implementation/nilaiBST_[103012530011_NathanielDarius].cpp" />
+		<Unit filename="BST/implementation/nilaiBST_[103012500064_NathanielDarius].cpp" />
 		<Unit filename="Bonus/header/bonus.h" />
 		<Unit filename="Bonus/implementation/bonus.cpp" />
 		<Unit filename="Khusus/header/khusus.h" />
