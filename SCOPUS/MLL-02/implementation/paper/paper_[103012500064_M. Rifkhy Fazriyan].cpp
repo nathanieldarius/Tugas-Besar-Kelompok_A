@@ -66,3 +66,4 @@ void insertAfter(ListPaper &LPa, addressPaper Prec, addressPaper P)
         Prec->next = P;
     }
 }
+

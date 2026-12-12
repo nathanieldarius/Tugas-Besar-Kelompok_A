@@ -43,3 +43,16 @@ void insertFirst(ListKepengarangan &LK, addressK P)
         LK.last = P;
     }
 }
+
+void insertAfter(ListKepengarangan &LK, addressK Prec, addressK P)
+{
+    if (Prec == NULL) {
+        insertFirst(LK, P);
+    } else {
+        P->next = Prec->next;
+        Prec->next = P;
+        if (Prec == LK.last) {
+            LK.last = P;
+        }
+    }
+}
