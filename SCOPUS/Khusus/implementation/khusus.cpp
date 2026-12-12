@@ -6,8 +6,8 @@ int jumlahAntrean = 0;
 /* ---------- fungsi bantu ---------- */
 
 void cetakAngkaTitik(long long n)
-/* I.S. n >= 0
-   F.S. n ditampilkan dengan titik pemisah ribuan */
+/*  n >= 0
+    n ditampilkan dengan titik pemisah ribuan */
 {
     if (n >= 1000) {
         cetakAngkaTitik(n / 1000);
@@ -80,7 +80,7 @@ string namaPenulis(ListPenulis &LP, string idPenulis)
 }
 
 bool bacaAngka(string prompt, int &x)
-/* F.S. true jika angka berhasil dibaca; jika bukan angka, input dipulihkan dan hasil false */
+/*  true jika angka berhasil dibaca; jika bukan angka, input dipulihkan dan hasil false */
 {
     cout << prompt;
     cin >> x;
@@ -120,7 +120,7 @@ string namaStatus(int pilihan)
 }
 
 void kumpulJurnal(addressN P, string daftar[], int &n)
-/* F.S. daftar berisi nama jurnal/konferensi yang berbeda pada BST; n = jumlahnya (maksimal 100) */
+/* daftar berisi nama jurnal/konferensi yang berbeda pada BST; n = jumlahnya (maksimal 100) */
 {
     if (P != NULL) {
         kumpulJurnal(P->left, daftar, n);
@@ -137,7 +137,7 @@ void kumpulJurnal(addressN P, string daftar[], int &n)
 }
 
 bool adaPaperJurnal(addressN P, string idPaper, string jurnal)
-/* F.S. true jika paper pernah diajukan ke jurnal/konferensi tersebut */
+/*  true jika paper pernah diajukan ke jurnal/konferensi tersebut */
 {
     if (P == NULL) {
         return false;
@@ -149,7 +149,7 @@ bool adaPaperJurnal(addressN P, string idPaper, string jurnal)
 }
 
 long long totalBiayaJurnal(addressN P, string jurnal)
-/* F.S. mengembalikan jumlah biaya seluruh pengajuan ke jurnal/konferensi tersebut */
+/*  mengembalikan jumlah biaya seluruh pengajuan ke jurnal/konferensi tersebut */
 {
     if (P == NULL) {
         return 0;
@@ -162,7 +162,7 @@ long long totalBiayaJurnal(addressN P, string jurnal)
 }
 
 void tampilByStatus(addressN P, string status, ListPaper &LPa, ListPenulis &LP, int &jumlah)
-/* F.S. menampilkan (in-order) semua pengajuan dengan status tertentu; jumlah bertambah tiap data */
+/*  menampilkan (in-order) semua pengajuan dengan status tertentu; jumlah bertambah tiap data */
 {
     if (P != NULL) {
         tampilByStatus(P->left, status, LPa, LP, jumlah);
@@ -181,8 +181,7 @@ void tampilByStatus(addressN P, string status, ListPaper &LPa, ListPenulis &LP, 
 /* ---------- fitur khusus ---------- */
 
 void khusus1(ListPaper &LPa, ListPenulis &LP, BST &T)
-/* I.S. -
-   F.S. Mengajukan karya ilmiah ke jurnal/konferensi dengan memilih paper dan
+/*  Mengajukan karya ilmiah ke jurnal/konferensi dengan memilih paper dan
         penulis pengaju yang terdaftar dalam hubungan kepengarangan paper tersebut.
 */
 {
@@ -264,8 +263,7 @@ void khusus1(ListPaper &LPa, ListPenulis &LP, BST &T)
 }
 
 void khusus2(ListPaper &LPa, ListPenulis &LP, BST &T)
-/* I.S. -
-   F.S. Menyimpan riwayat pengajuan paper ke BST berdasarkan biaya pengajuan.
+/*  Menyimpan riwayat pengajuan paper ke BST berdasarkan biaya pengajuan.
 */
 {
     if (jumlahAntrean == 0) {
@@ -293,8 +291,7 @@ void khusus2(ListPaper &LPa, ListPenulis &LP, BST &T)
 }
 
 void khusus3(ListPaper &LPa, ListPenulis &LP, BST &T)
-/* I.S. -
-   F.S. Memperbarui status pengajuan karya ilmiah
+/*  Memperbarui status pengajuan karya ilmiah
         (submitted, under review, accepted, rejected).
 */
 {
@@ -341,8 +338,7 @@ void khusus3(ListPaper &LPa, ListPenulis &LP, BST &T)
 }
 
 void khusus4(ListPaper &LPa, ListPenulis &LP, BST &T)
-/* I.S. -
-   F.S. Menampilkan informasi jurnal/konferensi dengan jumlah karya ilmiah
+/*  Menampilkan informasi jurnal/konferensi dengan jumlah karya ilmiah
         dan pendapatan (total biaya pengajuan) terbanyak.
 */
 {
@@ -400,8 +396,7 @@ void khusus4(ListPaper &LPa, ListPenulis &LP, BST &T)
 }
 
 void khusus5(ListPaper &LPa, ListPenulis &LP, BST &T)
-/* I.S. -
-   F.S. Menampilkan semua karya ilmiah berdasarkan status pengajuan.
+/*  Menampilkan semua karya ilmiah berdasarkan status pengajuan.
 */
 {
     if (isEmpty(T)) {

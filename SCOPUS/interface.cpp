@@ -584,8 +584,8 @@ void hapusPengajuan(BST &T)
 /* ---------- menu ---------- */
 
 void menu(ListPaper &LPa, ListPenulis &LP, BST &T)
-/* I.S. list paper, list penulis, dan BST terdefinisi
-   F.S. menu utama ditampilkan dan pilihan pengguna diproses */
+/*  list paper, list penulis, dan BST terdefinisi,
+    menu utama ditampilkan dan pilihan pengguna diproses */
 {
     int pilihan = -1;
     while (pilihan != 0) {
@@ -611,8 +611,8 @@ void menu(ListPaper &LPa, ListPenulis &LP, BST &T)
 }
 
 void menuFiturUmum(ListPaper &LPa, ListPenulis &LP, BST &T)
-/* I.S. list paper, list penulis, dan BST terdefinisi
-   F.S. menu fitur umum ditampilkan dan pilihan pengguna diproses */
+/*  list paper, list penulis, dan BST terdefinisi,
+    menu fitur umum ditampilkan dan pilihan pengguna diproses */
 {
     int pilihan = -1;
     while (pilihan != 0) {
@@ -639,8 +639,8 @@ void menuFiturUmum(ListPaper &LPa, ListPenulis &LP, BST &T)
 }
 
 void menuFiturUmumPaper(ListPaper &LPa, ListPenulis &LP, BST &T)
-/* I.S. list paper, list penulis, dan BST terdefinisi
-   F.S. menu paper (parent) ditampilkan dan pilihan pengguna diproses */
+/* list paper, list penulis, dan BST terdefinisi,
+    menu paper (parent) ditampilkan dan pilihan pengguna diproses */
 {
     int pilihan = -1;
     while (pilihan != 0) {
@@ -670,8 +670,8 @@ void menuFiturUmumPaper(ListPaper &LPa, ListPenulis &LP, BST &T)
 }
 
 void menuFiturUmumPenulis(ListPaper &LPa, ListPenulis &LP, BST &T)
-/* I.S. list paper, list penulis, dan BST terdefinisi
-   F.S. menu penulis (child) ditampilkan dan pilihan pengguna diproses */
+/*  list paper, list penulis, dan BST terdefinisi,
+    menu penulis (child) ditampilkan dan pilihan pengguna diproses */
 {
     int pilihan = -1;
     while (pilihan != 0) {
@@ -701,8 +701,8 @@ void menuFiturUmumPenulis(ListPaper &LPa, ListPenulis &LP, BST &T)
 }
 
 void menuFiturUmumKepengarangan(ListPaper &LPa, ListPenulis &LP, BST &T)
-/* I.S. list paper, list penulis, dan BST terdefinisi
-   F.S. menu kepengarangan (relasi) ditampilkan dan pilihan pengguna diproses */
+/* list paper, list penulis, dan BST terdefinisi,
+   menu kepengarangan (relasi) ditampilkan dan pilihan pengguna diproses */
 {
     int pilihan = -1;
     while (pilihan != 0) {
@@ -732,8 +732,8 @@ void menuFiturUmumKepengarangan(ListPaper &LPa, ListPenulis &LP, BST &T)
 }
 
 void menuFiturUmumPengajuan(ListPaper &LPa, ListPenulis &LP, BST &T)
-/* I.S. list paper, list penulis, dan BST terdefinisi
-   F.S. menu pengajuan (BST) ditampilkan dan pilihan pengguna diproses */
+/*  list paper, list penulis, dan BST terdefinisi,
+    menu pengajuan (BST) ditampilkan dan pilihan pengguna diproses */
 {
     int pilihan = -1;
     while (pilihan != 0) {
@@ -779,8 +779,8 @@ void menuFiturUmumPengajuan(ListPaper &LPa, ListPenulis &LP, BST &T)
 }
 
 void menuFiturKhusus(ListPaper &LPa, ListPenulis &LP, BST &T)
-/* I.S. list paper, list penulis, dan BST terdefinisi
-   F.S. menu fitur khusus ditampilkan dan pilihan pengguna diproses */
+/*  list paper, list penulis, dan BST terdefinisi,
+   menu fitur khusus ditampilkan dan pilihan pengguna diproses */
 {
     int pilihan = -1;
     while (pilihan != 0) {
@@ -810,8 +810,8 @@ void menuFiturKhusus(ListPaper &LPa, ListPenulis &LP, BST &T)
 }
 
 void menuFiturBonus(ListPaper &LPa, ListPenulis &LP, BST &T)
-/* I.S. list paper, list penulis, dan BST terdefinisi
-   F.S. menu fitur bonus ditampilkan dan pilihan pengguna diproses */
+/*  list paper, list penulis, dan BST terdefinisi,
+    menu fitur bonus ditampilkan dan pilihan pengguna diproses */
 {
     int pilihan = -1;
     while (pilihan != 0) {

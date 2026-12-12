@@ -1,8 +1,8 @@
 #include "dummy.h"
 
 void appendKepengarangan(ListPaper &LPa, ListPenulis &LP, string idPaper, string idPenulis, int urutan, string peran)
-/* I.S. paper dengan id paper dan penulis dengan id penulis tersedia
-   F.S. relasi kepengarangan baru ditambahkan ke paper dan terhubung ke penulis */
+/*  paper dengan id paper dan penulis dengan id penulis tersedia
+   relasi kepengarangan baru ditambahkan ke paper dan terhubung ke penulis */
 {
     addressPaper parent = findElm(LPa, idPaper);
     addressP child = findElm(LP, idPenulis);
@@ -14,8 +14,7 @@ void appendKepengarangan(ListPaper &LPa, ListPenulis &LP, string idPaper, string
 }
 
 Pengajuan makePengajuan(string idPaper, string idPenulis, string jurnal, int biaya, string status)
-/* I.S. seluruh komponen pengajuan terdefinisi
-   F.S. mengembalikan data pengajuan */
+/* seluruh komponen pengajuan terdefinisi, mengembalikan data pengajuan */
 {
     Pengajuan info;
     info.idPaper = idPaper;
@@ -27,8 +26,7 @@ Pengajuan makePengajuan(string idPaper, string idPenulis, string jurnal, int bia
 }
 
 void dummyPenulis(ListPenulis &LP)
-/* I.S. LP terdefinisi dan kosong
-   F.S. LP berisi 5 penulis dalam SLL */
+/*  LP terdefinisi dan kosong, LP berisi 5 penulis dalam SLL */
 {
     infotypeP data[5] = {
         {"PN01", "Andi Saputra", "Telkom University", "andi@telkomuniversity.ac.id"},
@@ -45,8 +43,7 @@ void dummyPenulis(ListPenulis &LP)
 }
 
 void dummyPaper(ListPaper &LPa)
-/* I.S. LPa terdefinisi dan kosong
-   F.S. LPa berisi 5 paper dalam DLL */
+/*  LPa terdefinisi dan kosong, LPa berisi 5 paper dalam DLL */
 {
     infotypePaper data[5] = {
         {"PP01", "Deteksi Anomali pada Jaringan IoT", "Internet of Things", 2024},
@@ -63,8 +60,7 @@ void dummyPaper(ListPaper &LPa)
 }
 
 void dummyKepengarangan(ListPaper &LPa, ListPenulis &LP)
-/* I.S. LPa berisi 5 paper dan LP berisi 5 penulis
-   F.S. kepengarangan terhubung ke penulis; total 10 relasi */
+/*  LPa berisi 5 paper dan LP berisi 5 penulis kepengarangan terhubung ke penulis; total 10 relasi */
 {
     addressPaper parent = LPa.first;
     while (parent != NULL) {
@@ -85,8 +81,7 @@ void dummyKepengarangan(ListPaper &LPa, ListPenulis &LP)
 }
 
 void dummyPengajuan(BST &T)
-/* I.S. T terdefinisi dan kosong
-   F.S. T berisi 10 data pengajuan paper */
+/* terdefinisi dan kosong berisi 10 data pengajuan paper */
 {
     Pengajuan data[10] = {
         makePengajuan("PP01", "PN01", "IEEE IoT Journal", 1500000, "accepted"),

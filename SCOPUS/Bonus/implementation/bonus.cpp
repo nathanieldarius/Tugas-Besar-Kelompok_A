@@ -1,7 +1,7 @@
 #include "../header/bonus.h"
 
 bool adaAccepted(addressN P, string idPaper, string idPenulis)
-/* F.S. true jika ada pengajuan accepted untuk paper tersebut oleh penulis tersebut */
+/* true jika ada pengajuan accepted untuk paper tersebut oleh penulis tersebut */
 {
     if (P == NULL) {
         return false;
@@ -13,7 +13,7 @@ bool adaAccepted(addressN P, string idPaper, string idPenulis)
 }
 
 int hitungPaperAccepted(ListPaper &LPa, BST &T, string idPenulis)
-/* F.S. mengembalikan jumlah paper berbeda milik penulis (sebagai pengaju) yang berstatus accepted */
+/* mengembalikan jumlah paper berbeda milik penulis (sebagai pengaju) yang berstatus accepted */
 {
     int jumlah = 0;
     addressPaper p = LPa.first;
@@ -27,7 +27,7 @@ int hitungPaperAccepted(ListPaper &LPa, BST &T, string idPenulis)
 }
 
 void tampilBelumDiputuskan(addressN P, ListPaper &LPa, ListPenulis &LP, int &jumlah)
-/* F.S. menampilkan (in-order) pengajuan berstatus submitted atau under review */
+/* menampilkan (in-order) pengajuan berstatus submitted atau under review */
 {
     if (P != NULL) {
         tampilBelumDiputuskan(P->left, LPa, LP, jumlah);
@@ -48,7 +48,7 @@ void tampilBelumDiputuskan(addressN P, ListPaper &LPa, ListPenulis &LP, int &jum
 }
 
 void tampilTransaksi(addressN P, string idPenulis, ListPaper &LPa, int &jumlah, long long &total)
-/* F.S. menampilkan (in-order) pengajuan milik penulis; jumlah dan total biaya ikut bertambah */
+/* menampilkan (in-order) pengajuan milik penulis; jumlah dan total biaya ikut bertambah */
 {
     if (P != NULL) {
         tampilTransaksi(P->left, idPenulis, LPa, jumlah, total);
@@ -65,9 +65,8 @@ void tampilTransaksi(addressN P, string idPenulis, ListPaper &LPa, int &jumlah, 
 }
 
 void bonus1(ListPaper &LPa, ListPenulis &LP, BST &T)
-/* I.S. -
-   F.S. Menampilkan informasi penulis dengan karya ilmiah terbanyak
-        yang berstatus terpublish (accepted).
+/* Menampilkan informasi penulis dengan karya ilmiah terbanyak,
+yang berstatus terpublish (accepted).
 */
 {
     int maks = 0;
@@ -104,9 +103,8 @@ void bonus1(ListPaper &LPa, ListPenulis &LP, BST &T)
 }
 
 void bonus2(ListPaper &LPa, ListPenulis &LP, BST &T)
-/* I.S. -
-   F.S. Menampilkan paper yang belum mendapatkan keputusan review
-        (status submitted atau under review).
+/*  Menampilkan paper yang belum mendapatkan keputusan review
+    (status submitted atau under review).
 */
 {
     int jumlah = 0;
@@ -119,8 +117,7 @@ void bonus2(ListPaper &LPa, ListPenulis &LP, BST &T)
 }
 
 void bonus3(ListPaper &LPa, ListPenulis &LP, BST &T)
-/* I.S. -
-   F.S. Menampilkan riwayat transaksi pengajuan berdasarkan nama penulis.
+/* Menampilkan riwayat transaksi pengajuan berdasarkan nama penulis.
 */
 {
     string cari;

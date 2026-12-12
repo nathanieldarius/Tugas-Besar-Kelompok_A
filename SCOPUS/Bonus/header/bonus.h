@@ -6,42 +6,36 @@
 #include "../../BST/header/nilaiBST.h"
 
 void bonus1(ListPaper &LPa, ListPenulis &LP, BST &T);
-/* I.S. -
-   F.S. Menampilkan informasi penulis dengan karya ilmiah terbanyak
-        yang berstatus terpublish (accepted).
-*/
+/*  Menampilkan informasi penulis dengan karya ilmiah terbanyak,
+yang berstatus terpublish (accepted).*/
 
 void bonus2(ListPaper &LPa, ListPenulis &LP, BST &T);
-/* I.S. -
-   F.S. Menampilkan paper yang belum mendapatkan keputusan review
-        (status submitted atau under review).
-*/
+/*  Menampilkan paper yang belum mendapatkan keputusan review,
+ (status submitted atau under review).*/
 
 void bonus3(ListPaper &LPa, ListPenulis &LP, BST &T);
-/* I.S. -
-   F.S. Menampilkan riwayat transaksi pengajuan berdasarkan nama penulis.
-*/
+/*  Menampilkan riwayat transaksi pengajuan berdasarkan nama penulis.*/
 
-/* ---------- fungsi bantu (didefinisikan di khusus.cpp) ---------- */
+/* fungsi bantu (didefinisikan di khusus.cpp) */
 
 void cetakRupiah(long long n);
-/* I.S. n terdefinisi
-   F.S. n ditampilkan dengan format Rp 1.500.000 */
+/* n terdefinisi,
+ n ditampilkan dengan format Rp 1.500.000 */
 
 string hurufKecil(string s);
-/* I.S. s terdefinisi
-   F.S. mengembalikan s dengan semua huruf kapital diubah menjadi huruf kecil */
+/*  s terdefinisi,
+    mengembalikan s dengan semua huruf kapital diubah menjadi huruf kecil */
 
 bool mengandung(string teks, string kata);
-/* I.S. teks dan kata terdefinisi
-   F.S. true jika kata ada di dalam teks, tanpa membedakan huruf besar/kecil */
+/*  teks dan kata terdefinisi,
+    true jika kata ada di dalam teks, tanpa membedakan huruf besar/kecil */
 
 string judulPaper(ListPaper &LPa, string idPaper);
-/* I.S. list paper dan id paper terdefinisi
-   F.S. mengembalikan judul paper, atau "-" jika tidak ditemukan */
+/* list paper dan id paper terdefinisi,
+  mengembalikan judul paper, atau "-" jika tidak ditemukan */
 
 string namaPenulis(ListPenulis &LP, string idPenulis);
-/* I.S. list penulis dan id penulis terdefinisi
-   F.S. mengembalikan nama penulis, atau "-" jika tidak ditemukan */
+/* list penulis dan id penulis terdefinisi,
+    mengembalikan nama penulis, atau "-" jika tidak ditemukan */
 
 #endif // BONUS_H_INCLUDED
