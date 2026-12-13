@@ -163,22 +163,31 @@ void hapusElemenKepengarangan(ListKepengarangan &LK, addressK target)
 
 void tambahPaper(ListPaper &LPa)
 {
-    infotypePaper x = inputPaper();
+       infotypePaper x;
+    cout << "ID paper : ";
+    cin >> x.idPaper;
+    if (findElm(LPa, x.idPaper) != NULL) {
+        cout << "ID paper sudah ada." << endl;
+        return;
+    }
+    cin.ignore();
+    cout << "Judul    : ";
+    getline(cin, x.judul);
+    cout << "Bidang   : ";
+    getline(cin, x.bidang);
+    cout << "Tahun    : ";
+    cin >> x.tahun;
     if (cin.fail()) {
         bersihkanInput();
         cout << "Input tidak valid (tahun harus angka)." << endl;
         return;
     }
-    if (x.idPaper == "" || x.judul == "") {
-        cout << "ID dan judul tidak boleh kosong." << endl;
+    if (x.judul == "") {
+        cout << "Judul tidak boleh kosong." << endl;
         return;
     }
     if (x.tahun < 1900 || x.tahun > 2100) {
         cout << "Tahun tidak valid." << endl;
-        return;
-    }
-    if (findElm(LPa, x.idPaper) != NULL) {
-        cout << "ID paper sudah ada." << endl;
         return;
     }
 
@@ -273,17 +282,26 @@ void hapusPaper(ListPaper &LPa, BST &T)
 
 void tambahPenulis(ListPenulis &LP)
 {
-    infotypeP x = inputPenulis();
-    if (x.idPenulis == "" || x.nama == "") {
-        cout << "ID dan nama tidak boleh kosong." << endl;
+        infotypeP x;
+    cout << "ID penulis : ";
+    cin >> x.idPenulis;
+    if (findElm(LP, x.idPenulis) != NULL) {
+        cout << "ID penulis sudah ada." << endl;
+        return;
+    }
+    cin.ignore();
+    cout << "Nama       : ";
+    getline(cin, x.nama);
+    cout << "Institusi  : ";
+    getline(cin, x.institusi);
+    cout << "Email      : ";
+    cin >> x.email;
+    if (x.nama == "") {
+        cout << "Nama tidak boleh kosong." << endl;
         return;
     }
     if (!adaAt(x.email)) {
         cout << "Format email tidak valid." << endl;
-        return;
-    }
-    if (findElm(LP, x.idPenulis) != NULL) {
-        cout << "ID penulis sudah ada." << endl;
         return;
     }
 
